@@ -2,8 +2,9 @@ name: Update Holiday Calendar
 
 on:
   schedule:
-    # 每天 UTC 16:01 = 北京时间 次日 00:01
-    - cron: "1 16 * * *"
+    # 主任务和早间补跑：UTC 16:17 / 23:17 = 北京时间 00:17 / 07:17
+    - cron: "17 16 * * *"
+    - cron: "17 23 * * *"
   workflow_dispatch:
 
 permissions:
