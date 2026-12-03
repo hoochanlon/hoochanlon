@@ -1,24 +1,15 @@
-![](https://profile-calendar.vercel.app/image?&textColor=%230F172A)
+<!--![](https://profile-calendar.vercel.app/image?&textColor=%230F172A)-->
 
 
 <div align="center">
   <img alt="节假日日历" src="https://raw.githubusercontent.com/hoochanlon/hoochanlon/master/holiday/holiday-calendar.svg" width="816"/>
 </div>
 
-<div align="center">
-  <h3>何度目の青空か？</h3>
-  <p>乃木坂46</p>
-  <a href="https://raw.githubusercontent.com/hoochanlon/hoochanlon/master/assets/music/何度目の青空か？-乃木坂46.mp3" title="点击封面试听">
-    <img alt="点击专辑封面试听：何度目の青空か？" src="./assets/imgs/乃木坂46-何度目の青空か%3F.jpg" width="240"/>
-  </a>
-  <p>点击封面试听</p>
+<div style="text-align: left;">
+    <a href="https://raw.githubusercontent.com/hoochanlon/hoochanlon/master/assets/music/何度目の青空か？-乃木坂46.mp3">
+        <img alt="点击专辑封面试听：何度目の青空か？" src="./assets/imgs/乃木坂46-何度目の青空か%3F.jpg" width="150"/>
+    </a>
 </div>
-
-
-
-
-
-
 
 
 
