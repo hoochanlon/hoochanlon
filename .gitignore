@@ -82,6 +82,7 @@ private/
 *.mp3
 !static/assets/music/
 !static/assets/music/*.mp3
+!assets/music/*.mp3
 
 # 图片备份
 pictures/
