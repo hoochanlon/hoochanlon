@@ -6,11 +6,11 @@
 </div>
 
 <div style="text-align: left;">
-  <img alt="何度目の青空か？" src="./assets/imgs/乃木坂46-何度目の青空か%3F.jpg" width="240"/>
-  <audio controls>
-    <source src="https://raw.githubusercontent.com/hoochanlon/hoochanlon/master/assets/music/何度目の青空か？-乃木坂46.mp3" type="audio/mpeg">
-    你的浏览器不支持音频播放。
-  </audio>
+  <img src="./assets/imgs/乃木坂46-何度目の青空か%3F.jpg" width="150"/>
+
+  <img src="./assets/imgs/乃木坂46-命は美しい.jpg" width="150"/>
+
+  <img src="./assets/imgs/乃木坂46-最後のTight Hug.webp" width="150"/>
 </div>
 
 
