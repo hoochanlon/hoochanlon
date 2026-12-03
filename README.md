@@ -8,7 +8,7 @@
 
 ### ***Favorite CDs***
 
-<div style="text-align: center;">
+<div align="center">
   <a href="https://open.spotify.com/search/%E4%B9%83%E6%9C%A8%E5%9D%8246%20%E4%BD%95%E5%BA%A6%E7%9B%AE%E3%81%AE%E9%9D%92%E7%A9%BA%E3%81%8B" target="_blank" rel="noopener noreferrer">
     <img src="./assets/imgs/乃木坂46-何度目の青空か%3F.jpg" width="150"/>
   </a>
