@@ -10,6 +10,7 @@ import datetime
 import calendar
 import json
 import os
+import re
 import ssl
 import sys
 import urllib.request
@@ -312,7 +313,43 @@ def render_month(target_year, target_month, x_offset, today, holiday_map):
     return "\n".join(parts), len(weeks)
 
 
+def holiday_calendar_is_visible(readme_path=None):
+    """README 中的节假日日历块未被 HTML 注释时才更新 SVG。"""
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if readme_path is None:
+        readme_path = os.path.join(repo_root, "README.md")
+
+    try:
+        with open(readme_path, "r", encoding="utf-8") as f:
+            readme = f.read()
+    except OSError as exc:
+        print(f"⚠️ 无法读取 README.md，跳过日历更新: {exc}")
+        return False
+
+    img_match = re.search(r'<img\b[^>]*alt=["\']节假日日历["\'][^>]*>', readme)
+    if not img_match:
+        print("⛔ README 中没有节假日日历块，跳过 SVG 更新")
+        return False
+
+    div_start = readme.rfind("<div", 0, img_match.start())
+    div_end = readme.find("</div>", img_match.end())
+    if div_start == -1 or div_end == -1:
+        print("⛔ 未找到完整的节假日日历容器，跳过 SVG 更新")
+        return False
+
+    div_end += len("</div>")
+    for comment in re.finditer(r"<!--[\s\S]*?-->", readme):
+        if comment.start() <= div_start and div_end <= comment.end():
+            print("⛔ README 中的节假日日历已注释，跳过 SVG 更新")
+            return False
+
+    return True
+
+
 def main():
+    if not holiday_calendar_is_visible():
+        return
+
     today = datetime.date.today()
     next_month = today.month % 12 + 1
     next_year = today.year + (1 if today.month == 12 else 0)
