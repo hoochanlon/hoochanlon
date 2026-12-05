@@ -11,9 +11,6 @@
 </div>
 
 <div align="center">
-  <a href="https://www.bilibili.com/video/BV1uu4y1e7Ac" target="_blank" rel="noopener noreferrer">
-    <img src="./assets/imgs/CD/%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F%20%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BCCD%20%E3%82%B3%E3%82%B9%E3%81%A3%E3%81%A6%EF%BC%81%E3%82%AA%E3%83%BC%E3%83%9E%E3%82%A4%E3%83%8F%E3%83%8B%E3%83%BC.png" width="150"/>
-  </a>
   <a href="https://open.spotify.com/track/6fbejDfWfVHnXW0tUQuO1O" target="_blank" rel="noopener noreferrer">
     <img src="./assets/imgs/CD/乃木坂46-命は美しい.jpg" width="170"/>
   </a>
@@ -27,6 +24,9 @@
   </a>
   <a href="https://open.spotify.com/track/7GWS3U0fodKhVepcsaezuz" target="_blank" rel="noopener noreferrer">
     <img src="./assets/imgs/CD/22%3A7%20%E2%80%93%20%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC%E3%81%AE%E5%8C%82%E3%81%84%E3%81%8C%E3%81%97%E3%81%9F.jpg" width="150"/>
+  </a>
+  <a href="https://www.bilibili.com/video/BV1uu4y1e7Ac" target="_blank" rel="noopener noreferrer">
+   <img src="./assets/imgs/CD/%E3%82%89%E3%81%8D%E2%98%86%E3%81%99%E3%81%9F%20%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BCCD%20%E3%82%B3%E3%82%B9%E3%81%A3%E3%81%A6%EF%BC%81%E3%82%AA%E3%83%BC%E3%83%9E%E3%82%A4%E3%83%8F%E3%83%8B%E3%83%BC.png" width="150"/>
   </a>
   <!-- <a href="https://open.spotify.com/track/2JDag75HjmL4WOsxlL9w6C" target="_blank" rel="noopener noreferrer">
     <img src="./assets/imgs/CD/22%3A7%20-%20風は吹いてるか.jpg" width="150"/>
