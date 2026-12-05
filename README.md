@@ -11,16 +11,22 @@
 </div>
 
 <div align="center">
-  <a href="https://open.spotify.com/search/%E4%B9%83%E6%9C%A8%E5%9D%8246%20%E5%91%BD%E3%81%AF%E7%BE%8E%E3%81%97%E3%81%84" target="_blank" rel="noopener noreferrer">
-    <img src="./assets/imgs/乃木坂46-命は美しい.jpg" width="170"/>
+  <a href="https://open.spotify.com/track/6fbejDfWfVHnXW0tUQuO1O" target="_blank" rel="noopener noreferrer">
+    <img src="./assets/imgs/CD/乃木坂46-命は美しい.jpg" width="170"/>
   </a>
 
-  <a href="https://open.spotify.com/search/%E4%B9%83%E6%9C%A8%E5%9D%8246%20%E4%BD%95%E5%BA%A6%E7%9B%AE%E3%81%AE%E9%9D%92%E7%A9%BA%E3%81%8B" target="_blank" rel="noopener noreferrer">
-    <img src="./assets/imgs/乃木坂46-何度目の青空か%3F.jpg" width="150"/>
+  <a href="https://open.spotify.com/track/5BHSWjy2EUK0hyif8LvTgt" target="_blank" rel="noopener noreferrer">
+    <img src="./assets/imgs/CD/乃木坂46-何度目の青空か%3F.jpg" width="150"/>
   </a>
 
-  <a href="https://open.spotify.com/search/%E4%B9%83%E6%9C%A8%E5%9D%8246%20%E6%9C%80%E5%BE%8C%E3%81%AETight%20Hug" target="_blank" rel="noopener noreferrer">
-    <img src="./assets/imgs/乃木坂46-最後のTight Hug.webp" width="150"/>
+  <a href="https://open.spotify.com/track/1HwpWR3E5oJR0zLp4t6i1U" target="_blank" rel="noopener noreferrer">
+    <img src="./assets/imgs/CD/乃木坂46-最後のTight Hug.webp" width="150"/>
+  </a>
+  <a href="https://open.spotify.com/track/7GWS3U0fodKhVepcsaezuz" target="_blank" rel="noopener noreferrer">
+    <img src="./assets/imgs/CD/22/7 – シャンプーの匂いがした.jpg" width="150"/>
+  </a>
+  <a href="https://open.spotify.com/track/5D14XJ9hfShQDmAuJ3vqgW" target="_blank" rel="noopener noreferrer">
+    <img src="./assets/imgs/CD/22/7 –曇り空の向こうは晴れている.jpg" width="150"/>
   </a>
 </div>
 
