@@ -25,8 +25,11 @@
   <a href="https://open.spotify.com/track/7GWS3U0fodKhVepcsaezuz" target="_blank" rel="noopener noreferrer">
     <img src="./assets/imgs/CD/22%3A7%20%E2%80%93%20%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC%E3%81%AE%E5%8C%82%E3%81%84%E3%81%8C%E3%81%97%E3%81%9F.jpg" width="150"/>
   </a>
-  <a href="https://open.spotify.com/track/5D14XJ9hfShQDmAuJ3vqgW" target="_blank" rel="noopener noreferrer">
-    <img src="./assets/imgs/CD/22%3A7%20%E2%80%93%E6%9B%87%E3%82%8A%E7%A9%BA%E3%81%AE%E5%90%91%E3%81%93%E3%81%86%E3%81%AF%E6%99%B4%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B.jpg" width="150"/>
+    <a href="https://open.spotify.com/track/2JDag75HjmL4WOsxlL9w6C" target="_blank" rel="noopener noreferrer">
+    <img src="./assets/imgs/CD/22%3A7%20-%20風は吹いてるか.jpg" width="150"/>
+  </a>
+  <!-- <a href="https://open.spotify.com/track/5D14XJ9hfShQDmAuJ3vqgW" target="_blank" rel="noopener noreferrer">
+    <img src="./assets/imgs/CD/22%3A7%20%E2%80%93%E6%9B%87%E3%82%8A%E7%A9%BA%E3%81%AE%E5%90%91%E3%81%93%E3%81%86%E3%81%AF%E6%99%B4%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B.jpg" width="150"/> -->
   </a>
 </div>
 
