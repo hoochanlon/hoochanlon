@@ -6,22 +6,26 @@ on:
     - cron: "17 16 * * *"
     - cron: "17 23 * * *"
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: write
 
 concurrency:
   group: holiday-update
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/master' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     env:
       TZ: Asia/Shanghai
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: master
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -29,36 +33,57 @@ jobs:
           python-version: "3.x"
 
       - name: Generate holiday SVG
+        id: generate
         run: python3 holiday/generate-holiday-svg.py
 
-      - name: Check for changes
-        id: changes
+      - name: Publish calendar and README together
+        id: publish
         run: |
-          git diff --stat
-          if git diff --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "📭 无变化，跳过提交"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "📝 检测到变化，准备提交"
+          git add README.md holiday/holiday-calendar.svg holiday/cache/
+          if git diff --cached --quiet; then
+            echo "📭 日历已是最新，无需提交" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
-
-      - name: Commit and push
-        if: steps.changes.outputs.changed == 'true'
-        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add holiday/holiday-calendar.svg holiday/cache/
           git commit -m "chore: update holiday calendar $(date +%Y-%m-%d)"
           git push origin master
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "✅ 日历更新已推送到 master" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Summary
+      # 机器人推送不会再次触发 push 工作流，必须在这里直接刷新。
+      - name: Refresh and verify jsDelivr calendar
+        if: steps.generate.outputs.cdn_url != ''
+        shell: bash
+        env:
+          CDN_URL: ${{ steps.generate.outputs.cdn_url }}
+          PUBLISHED: ${{ steps.publish.outputs.changed }}
         run: |
-          echo "### 📅 节假日日历更新" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          if [ "${{ steps.changes.outputs.changed }}" = "true" ]; then
-            echo "✅ SVG 已更新并推送到 master" >> "$GITHUB_STEP_SUMMARY"
-            echo "🚀 将触发 Hugo 构建部署" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "✅ 日历已是最新，无需更新" >> "$GITHUB_STEP_SUMMARY"
+          is_current() {
+            curl -fsS --max-time 15 "$CDN_URL" | cmp -s holiday/holiday-calendar.svg -
+          }
+
+          # 手动执行可强制刷新；补跑时如 CDN 已同步则不占用刷新额度。
+          if [[ "$PUBLISHED" != true && "$GITHUB_EVENT_NAME" != workflow_dispatch ]] && is_current; then
+            echo "✅ CDN 日历已是最新" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+
+          # jsDelivr 按文件路径清缓存，版本参数仅用于浏览器和 GitHub 图片代理。
+          path="${CDN_URL#https://cdn.jsdelivr.net}"
+          path="${path%%\?*}"
+          if ! curl -fsS --retry 2 --retry-delay 5 --max-time 20 "https://purge.jsdelivr.net${path}" |
+            jq -e --arg path "$path" '.status == "finished" and
+              (.paths[$path] | .throttled == false and (.providers | length > 0 and all(.[]; . == true)))'; then
+            echo "::warning::jsDelivr 刷新失败或被限流，继续检查实际图片"
+          fi
+
+          for delay in 0 5 15; do
+            sleep "$delay"
+            if is_current; then
+              echo "✅ [CDN 日历]($CDN_URL) 与仓库 SVG 一致" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "::warning::CDN 尚未同步，可手动运行 Update Holiday Calendar 重试"
+          echo "⚠️ [CDN 日历]($CDN_URL) 未通过校验，请稍后重试" >> "$GITHUB_STEP_SUMMARY"

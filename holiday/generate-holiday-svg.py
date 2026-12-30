@@ -3,11 +3,13 @@
 生成中国节假日日历 SVG（当月 + 下月）
 数据源: NateScarlet/holiday-cn (GitHub)，失败时 fallback 到硬编码数据
 用法: python3 generate-holiday-svg.py
-输出: static/img/holiday-calendar.svg
+输出: holiday/holiday-calendar.svg，并同步 README 中的日历版本号
 """
 
 import datetime
 import calendar
+import hashlib
+from pathlib import Path
 import json
 import os
 import re
@@ -313,41 +315,61 @@ def render_month(target_year, target_month, x_offset, today, holiday_map):
     return "\n".join(parts), len(weeks)
 
 
-def holiday_calendar_is_visible(readme_path=None):
-    """README 中的节假日日历块未被 HTML 注释时才更新 SVG。"""
-    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    if readme_path is None:
-        readme_path = os.path.join(repo_root, "README.md")
+README_PATH = Path(__file__).resolve().parents[1] / "README.md"
+CALENDAR_URL = "https://cdn.jsdelivr.net/gh/hoochanlon/hoochanlon@master/holiday/holiday-calendar.svg"
 
+
+def find_visible_calendar(readme_path=README_PATH):
+    """仅返回 README 中未注释的节假日日历标签。"""
     try:
-        with open(readme_path, "r", encoding="utf-8") as f:
-            readme = f.read()
+        readme = readme_path.read_text(encoding="utf-8")
     except OSError as exc:
         print(f"⚠️ 无法读取 README.md，跳过日历更新: {exc}")
-        return False
+        return None
 
     img_match = re.search(r'<img\b[^>]*alt=["\']节假日日历["\'][^>]*>', readme)
     if not img_match:
         print("⛔ README 中没有节假日日历块，跳过 SVG 更新")
-        return False
+        return None
 
     div_start = readme.rfind("<div", 0, img_match.start())
     div_end = readme.find("</div>", img_match.end())
     if div_start == -1 or div_end == -1:
         print("⛔ 未找到完整的节假日日历容器，跳过 SVG 更新")
-        return False
+        return None
 
     div_end += len("</div>")
     for comment in re.finditer(r"<!--[\s\S]*?-->", readme):
         if comment.start() <= div_start and div_end <= comment.end():
             print("⛔ README 中的节假日日历已注释，跳过 SVG 更新")
-            return False
+            return None
 
-    return True
+    return img_match
+
+
+def sync_calendar_url(image, svg_content, readme_path=README_PATH):
+    """jsDelivr 清缓存不会清除 GitHub 图片代理和浏览器的缓存。"""
+    version = hashlib.sha256(svg_content.encode("utf-8")).hexdigest()[:12]
+    url = f"{CALENDAR_URL}?v={version}"
+    tag, count = re.subn(
+        rf'(?<=src=["\']){re.escape(CALENDAR_URL)}(?:\?v=[\w-]+)?(?=["\'])',
+        url, image.group(), count=1,
+    )
+    if not count:
+        print("⚠️ 日历未使用指定的 jsDelivr 地址，跳过 CDN 刷新")
+        return
+    if tag != image.group():
+        updated = image.string[:image.start()] + tag + image.string[image.end():]
+        readme_path.write_text(updated, encoding="utf-8")
+
+    if output := os.getenv("GITHUB_OUTPUT"):
+        with open(output, "a", encoding="utf-8") as f:
+            print(f"cdn_url={url}", file=f)
 
 
 def main():
-    if not holiday_calendar_is_visible():
+    image = find_visible_calendar()
+    if image is None:
         return
 
     today = datetime.date.today()
@@ -431,6 +453,7 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg_content)
 
+    sync_calendar_url(image, svg_content)
     print(f"✅ 已生成: {out_path}")
     for item in upcoming:
         print(f"   {format_holiday_line(item)}")
